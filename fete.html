@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonne fête de louange</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    background:linear-gradient(160deg,#1a0b3d,#4b1178,#b8860b);
+    color:#fff;font-family:Georgia,serif;overflow:hidden;padding:20px}
+  h1{font-size:2.2em;color:#ffd700;text-shadow:0 0 20px #ffb700;
+    animation:briller 1.5s infinite alternate}
+  h2{font-size:1.4em;font-weight:normal}
+  @keyframes briller{from{transform:scale(1)}to{transform:scale(1.06)}}
+  .note{position:fixed;bottom:-40px;font-size:30px;color:#ffd700;
+    animation:monter linear infinite}
+  @keyframes monter{to{transform:translateY(-110vh) rotate(360deg)}}
+  .confetti{position:fixed;top:-10px;width:10px;height:14px;
+    animation:tomber linear infinite}
+  @keyframes tomber{to{transform:translateY(110vh) rotate(720deg)}}
+  input{padding:12px;border-radius:25px;border:none;width:80%;
+    max-width:300px;text-align:center;font-size:16px}
+  button{margin-top:12px;padding:12px 25px;border:none;border-radius:25px;
+    background:#25D366;color:#fff;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body>
+  <div style="font-size:60px">🎶 🙌 🎶</div>
+  <h2 id="nom">Ehnoba Hinfine Kebkiba</h2>
+  <p>vous souhaite</p>
+  <h1>Bonne fête<br>de louange !</h1>
+  <p>Que vos cœurs soient remplis de joie et de chants 🙏</p>
+
+  <input id="monNom" placeholder="Écris ton nom ici">
+  <button onclick="partager()">Partager sur WhatsApp</button>
+
+<script>
+  // Lire le nom dans le lien : fete.html?nom=TonNom
+  const params = new URLSearchParams(location.search);
+  if (params.get('nom')) {
+    document.getElementById('nom').textContent = params.get('nom');
+  }
+  // Notes de musique qui montent
+  for (let i = 0; i < 25; i++) {
+    const n = document.createElement('div');
+    n.className = 'note';
+    n.textContent = ['🎵','🎶','✨'][i % 3];
+    n.style.left = Math.random() * 100 + 'vw';
+    n.style.animationDuration = (4 + Math.random() * 5) + 's';
+    n.style.animationDelay = Math.random() * 5 + 's';
+    document.body.appendChild(n);
+  }
+  // Confettis qui tombent
+  const couleurs = ['#ffd700','#ff4d6d','#4cc9f0','#ffffff'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = couleurs[i % 4];
+    c.style.animationDuration = (3 + Math.random() * 4) + 's';
+    c.style.animationDelay = Math.random() * 4 + 's';
+    document.body.appendChild(c);
+  }
+  // Bouton de partage : le nom part dans le lien
+  function partager() {
+    const nom = document.getElementById('monNom').value.trim()
+      || 'Ehnoba Hinfine Kebkiba';
+    const lien = location.origin + location.pathname
+      + '?nom=' + encodeURIComponent(nom);
+    const texte = nom + ' vous souhaite bonne fête de louange ! 🎶 ' + lien;
+    window.open('https://wa.me/?text=' + encodeURIComponent(texte));
+  }
+</script>
+</body>
+</html>
